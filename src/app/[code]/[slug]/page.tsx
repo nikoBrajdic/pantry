@@ -16,12 +16,21 @@ export async function generateMetadata({
   if (!isShareCode(code)) return { title: "Recipe" };
   const recipe = await loadSharedRecipe(code);
   if (!recipe) return { title: "Recipe" };
+  const description = `${recipe.servings} servings · ${recipe.ingredients.length} ingredients`;
+  // Preview image comes from ./opengraph-image (serves https or data: photos).
   return {
     title: recipe.title,
-    description: `${recipe.servings} servings · ${recipe.ingredients.length} ingredients`,
-    openGraph: recipe.imageUrl
-      ? { images: [{ url: recipe.imageUrl }] }
-      : undefined,
+    description,
+    openGraph: {
+      title: recipe.title,
+      description,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: recipe.title,
+      description,
+    },
   };
 }
 

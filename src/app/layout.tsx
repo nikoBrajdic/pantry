@@ -25,6 +25,9 @@ const numeric = Fraunces({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://127.0.0.1:43147",
+  ),
   title: "Pantry",
   description:
     "Paste a recipe link, pull ingredients and steps, scale servings, and share the kitchen with someone you cook with.",
