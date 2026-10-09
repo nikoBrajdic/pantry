@@ -48,6 +48,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 - `supabase/migrations/20260330180000_tags.sql`
 - `supabase/migrations/20260330190000_tag_last_used.sql`
 - `supabase/migrations/20260330200000_cook_logs.sql`
+- `supabase/migrations/20260330210000_recipe_shares_public_read.sql`
 
 ### 2. Google login (via Supabase Auth)
 

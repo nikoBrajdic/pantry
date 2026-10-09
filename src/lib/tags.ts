@@ -1,7 +1,7 @@
 import type { Difficulty, Pace } from "./types";
 
 export const RECIPE_TAGS = [
-  { id: "chicken", label: "Chicken" },
+  { id: "poultry", label: "Poultry" },
   { id: "beef", label: "Beef" },
   { id: "pork", label: "Pork" },
   { id: "lamb", label: "Lamb" },
@@ -43,7 +43,7 @@ export const MEAL_FILTERS = [
 
 /** Main ingredient / diet filters on the library page. */
 export const INGREDIENT_FILTERS = [
-  { id: "chicken", label: "Chicken" },
+  { id: "poultry", label: "Poultry" },
   { id: "beef", label: "Beef" },
   { id: "pork", label: "Pork" },
   { id: "lamb", label: "Lamb" },
@@ -52,6 +52,7 @@ export const INGREDIENT_FILTERS = [
   { id: "vegetarian", label: "Vegetarian" },
   { id: "vegan", label: "Vegan" },
   { id: "pasta", label: "Pasta" },
+  { id: "pastry", label: "Pastry" },
   { id: "rice", label: "Rice" },
   { id: "vegetables", label: "Vegetables" },
 ] as const;

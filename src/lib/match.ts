@@ -27,7 +27,7 @@ const STOPWORDS = new Set([
 
 /** Same-ingredient translations / aliases — used for full-word matches only. */
 const SYNONYM_GROUPS: string[][] = [
-  ["chicken", "piletina", "pileci", "pile"],
+  ["poultry", "chicken", "turkey", "piletina", "pileci", "pile", "perad"],
   ["beef", "steak", "govedina"],
   ["pork", "bacon", "svinjetina"],
   ["flour", "brasno"],

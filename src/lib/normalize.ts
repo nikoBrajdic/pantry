@@ -32,11 +32,18 @@ export function scaleNutrition(nutrition: Nutrition | undefined, factor: number)
   };
 }
 
+/** Legacy / synonym tags → current catalog ids. */
+const TAG_ALIASES: Record<string, string> = {
+  chicken: "poultry",
+  turkey: "poultry",
+};
+
 export function normalizeRecipe(recipe: Recipe): Recipe {
   const seen = new Set<string>();
   const tags: string[] = [];
   for (const raw of recipe.tags ?? []) {
-    const id = normalizeTagSlug(raw);
+    const slug = normalizeTagSlug(raw);
+    const id = TAG_ALIASES[slug] ?? slug;
     if (!id || seen.has(id)) continue;
     seen.add(id);
     tags.push(id);

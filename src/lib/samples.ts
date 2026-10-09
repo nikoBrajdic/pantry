@@ -33,7 +33,7 @@ export const SAMPLE_RECIPES: Recipe[] = [
       "Roast 35–40 minutes, until the chicken is browned and the vegetables are soft.",
       "Rest 5 minutes and serve with bread or rice.",
     ],
-    tags: ["chicken", "lunch", "dinner", "oven", "one-pot"],
+    tags: ["poultry", "lunch", "dinner", "oven", "one-pot"],
     difficulty: "easy",
     pace: "quick",
     nextDay: false,

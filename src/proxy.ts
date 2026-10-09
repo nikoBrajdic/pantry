@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { isPublicSharePath } from "@/lib/share-path";
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -9,7 +10,9 @@ export async function proxy(request: NextRequest) {
   const isPublic =
     path.startsWith("/login") ||
     path.startsWith("/auth") ||
-    path.startsWith("/api/auth");
+    path.startsWith("/api/auth") ||
+    path.startsWith("/api/share/") ||
+    isPublicSharePath(path);
 
   if (!isSupabaseConfigured()) {
     if (!isPublic && !path.startsWith("/_next")) {

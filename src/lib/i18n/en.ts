@@ -255,7 +255,8 @@ export const en = {
   "recipe.addedToKitchen": "Added to {name}.",
   "recipe.addToKitchenError": "Could not add that recipe to the kitchen.",
   "recipe.delete": "Delete",
-  "recipe.copied": "Recipe link copied. Your sous chef can open it and save it.",
+  "recipe.copied":
+    "Link copied. Anyone can open the recipe; signed-in Pantry cooks can save it.",
   "recipe.nextDayTitle": "Best the next day",
   "recipe.nextDayDefault":
     "This one needs chilling, resting, or a long prep — do not plan it for tonight.",
@@ -407,7 +408,8 @@ export const en = {
   "pace.time-consuming": "Time-consuming",
   "pace.time-consumingHint": "Slow cooking, rising, chilling…",
 
-  "tag.chicken": "Chicken",
+  "tag.poultry": "Poultry",
+  "tag.chicken": "Poultry",
   "tag.beef": "Beef",
   "tag.pork": "Pork",
   "tag.lamb": "Lamb",

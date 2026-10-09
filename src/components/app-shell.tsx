@@ -20,6 +20,7 @@ import { useLocale } from "@/components/locale-provider";
 import { PantryLogo } from "@/components/pantry-logo";
 import { profileIconSrc } from "@/lib/appearance";
 import type { MessageKey } from "@/lib/i18n";
+import { isPublicSharePath } from "@/lib/share-path";
 
 const LINKS: {
   href: string;
@@ -61,7 +62,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     user?.email?.split("@")[0] ||
     "";
 
-  if (pathname === "/login") {
+  if (pathname === "/login" || isPublicSharePath(pathname)) {
     return <>{children}</>;
   }
 

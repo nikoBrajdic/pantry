@@ -14,16 +14,24 @@ function makeShareId() {
   return id;
 }
 
+function shareImageUrl(url?: string) {
+  if (!url) return undefined;
+  // Remote scrapes + uploaded JPEG data URLs (already stored on the recipe).
+  if (
+    url.startsWith("http://") ||
+    url.startsWith("https://") ||
+    url.startsWith("data:image/")
+  ) {
+    return url;
+  }
+  return undefined;
+}
+
 function forShare(recipe: Recipe): Recipe {
   const normalized = normalizeRecipe(recipe);
-  const imageUrl =
-    normalized.imageUrl?.startsWith("http://") ||
-    normalized.imageUrl?.startsWith("https://")
-      ? normalized.imageUrl
-      : undefined;
   return {
     ...normalized,
-    imageUrl,
+    imageUrl: shareImageUrl(normalized.imageUrl),
     timesCooked: 0,
     lastCookedAt: undefined,
   };

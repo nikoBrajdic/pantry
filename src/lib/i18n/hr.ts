@@ -260,7 +260,7 @@ export const hr: Record<MessageKey, string> = {
   "recipe.addToKitchenError": "Nije uspjelo dodati recept u kuhinju.",
   "recipe.delete": "Obriši",
   "recipe.copied":
-    "Link recepta je kopiran. Sous chef ga može otvoriti i spremiti.",
+    "Link je kopiran. Svatko može otvoriti recept; prijavljeni Pantry kuhari mogu ga spremiti.",
   "recipe.nextDayTitle": "Najbolje sljedeći dan",
   "recipe.nextDayDefault":
     "Treba hlađenje, odmaranje ili dugu pripremu — ne planiraj za večeras.",
@@ -411,7 +411,8 @@ export const hr: Record<MessageKey, string> = {
   "pace.time-consuming": "Dugotrajno",
   "pace.time-consumingHint": "Sporo kuhanje, dizanje, hlađenje…",
 
-  "tag.chicken": "Piletina",
+  "tag.poultry": "Perad",
+  "tag.chicken": "Perad",
   "tag.beef": "Govedina",
   "tag.pork": "Svinjetina",
   "tag.lamb": "Janjetina",

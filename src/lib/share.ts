@@ -1,5 +1,6 @@
 import type { Difficulty, Ingredient, Nutrition, Pace, Recipe, RecipeList } from "./types";
 import { normalizeRecipe } from "./normalize";
+import { publicSharePath } from "./share-path";
 import { newId } from "./storage";
 
 const DIFFICULTY: Difficulty[] = ["easy", "moderate", "complicated"];
@@ -159,7 +160,7 @@ export async function decodeRecipeShare(value: string): Promise<Recipe | null> {
   }
 }
 
-/** Prefer short server code; fall back to compressed payload in the URL. */
+/** Prefer short public one-pager URL; fall back to compressed import payload. */
 export async function shareUrlFor(recipe: Recipe, origin: string) {
   try {
     const response = await fetch("/api/share", {
@@ -169,7 +170,7 @@ export async function shareUrlFor(recipe: Recipe, origin: string) {
     });
     if (response.ok) {
       const data = (await response.json()) as { id?: string };
-      if (data.id) return `${origin}/import?c=${data.id}`;
+      if (data.id) return `${origin}${publicSharePath(data.id, recipe.title)}`;
     }
   } catch {
     // fall through
