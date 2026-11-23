@@ -8,6 +8,7 @@ import type {
   Pace,
   Recipe,
   RecipeList,
+  RecipeStep,
 } from "./types";
 
 export type RecipeDraft = {
@@ -18,7 +19,7 @@ export type RecipeDraft = {
   imagePosition: string;
   servings: number;
   ingredientsText: string;
-  instructionsText: string;
+  steps: RecipeStep[];
   tags: string[];
   difficulty: Difficulty;
   pace: Pace;
@@ -37,7 +38,7 @@ export function emptyDraft(): RecipeDraft {
     imagePosition: "50% 50%",
     servings: 4,
     ingredientsText: "",
-    instructionsText: "",
+    steps: [{ text: "" }],
     tags: [],
     difficulty: "easy",
     pace: "quick",
@@ -57,7 +58,9 @@ export function draftFromExtracted(extracted: ExtractedRecipe): RecipeDraft {
     imageUrl: extracted.imageUrl ?? "",
     servings: extracted.servings || 4,
     ingredientsText: formatIngredientsText(extracted.ingredients),
-    instructionsText: extracted.instructions.join("\n"),
+    steps: extracted.instructions.length
+      ? extracted.instructions.map((text) => ({ text }))
+      : [{ text: "" }],
     pace: extracted.suggestedPace ?? "quick",
     nutrition: extracted.nutrition,
   };
@@ -72,7 +75,9 @@ export function draftFromRecipe(recipe: Recipe): RecipeDraft {
     imagePosition: recipe.imagePosition ?? "50% 50%",
     servings: recipe.servings,
     ingredientsText: formatIngredientsText(recipe.ingredients),
-    instructionsText: recipe.instructions.join("\n"),
+    steps: recipe.instructions.length
+      ? recipe.instructions.map((step) => ({ ...step }))
+      : [{ text: "" }],
     tags: recipe.tags,
     difficulty: recipe.difficulty,
     pace: recipe.pace,
@@ -96,10 +101,17 @@ export function recipeFromDraft(draft: RecipeDraft, existing?: Recipe): Recipe {
       : undefined,
     servings: Math.max(1, Number(draft.servings) || 1),
     ingredients: parseIngredientList(draft.ingredientsText.split(/\r?\n/)),
-    instructions: draft.instructionsText
-      .split(/\r?\n/)
-      .map((step) => step.replace(/^\d+[.)]\s*/, "").trim())
-      .filter(Boolean),
+    instructions: draft.steps
+      .map((step) => ({
+        text: step.text.replace(/^\d+[.)]\s*/, "").trim(),
+        timerMinutes: step.timerMinutes,
+      }))
+      .filter((step) => step.text)
+      .map((step) =>
+        step.timerMinutes === undefined
+          ? { text: step.text }
+          : { text: step.text, timerMinutes: step.timerMinutes },
+      ),
     tags: draft.tags,
     difficulty: draft.difficulty,
     pace: draft.pace,

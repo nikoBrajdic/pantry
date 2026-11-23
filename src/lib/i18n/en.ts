@@ -294,6 +294,17 @@ export const en = {
   "cook.hint":
     "Check every method step to log a cook, or tap Log cook to record it now.",
 
+  "timer.add": "Add timer",
+  "timer.remove": "Remove timer",
+  "timer.blurb": "Hours and minutes only — for a roast, a chill, or a rest.",
+  "timer.hours": "Hours",
+  "timer.minutes": "Minutes",
+  "timer.save": "Save timer",
+  "timer.start": "Start timer",
+  "timer.pause": "Pause timer",
+  "timer.resume": "Resume timer",
+  "timer.done": "Time’s up",
+
   "units.asWritten": "As written",
   "units.imperial": "Imperial",
   "units.hint":
@@ -354,7 +365,12 @@ export const en = {
   "form.ingredientsHint":
     "One ingredient per line, with the amount. e.g. 200 g flour. For parts of a recipe, add a heading line like “For the sauce:” before that group.",
   "form.method": "Method",
-  "form.methodHint": "One step per line.",
+  "form.methodHint":
+    "Each step has its own card. Open the menu on a step to add a cook, chill, or prep timer.",
+  "form.stepPlaceholder": "e.g. Roast 40 minutes, until the skin is crisp.",
+  "form.stepMenu": "Step actions",
+  "form.addStep": "Add a step",
+  "form.removeStep": "Remove step",
   "form.notes": "What I changed",
   "form.notesHint":
     "The tweaks you made while cooking — swaps, extra lemon, less salt.",

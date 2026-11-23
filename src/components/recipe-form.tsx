@@ -13,6 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { MethodStepsEditor } from "@/components/method-steps-editor";
 import { TagPicker } from "./tag-picker";
 
 export function RecipeForm({
@@ -165,19 +166,7 @@ export function RecipeForm({
         />
       </section>
 
-      <section className="space-y-3">
-        <Label htmlFor="instructions" className="text-sm">
-          {t("form.method")}
-        </Label>
-        <Textarea
-          id="instructions"
-          value={draft.instructionsText}
-          onChange={(event) => set("instructionsText", event.target.value)}
-          rows={8}
-          className="min-h-40 rounded-xl text-base"
-          placeholder={t("form.methodHint")}
-        />
-      </section>
+      <MethodStepsEditor steps={draft.steps} onChange={(steps) => set("steps", steps)} />
 
       <section className="space-y-3">
         <div>

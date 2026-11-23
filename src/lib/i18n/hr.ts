@@ -298,6 +298,17 @@ export const hr: Record<MessageKey, string> = {
   "cook.hint":
     "Označi svaki korak postupka da zabilježiš kuhanje, ili dodirni Zabilježi kuhanje.",
 
+  "timer.add": "Dodaj timer",
+  "timer.remove": "Ukloni timer",
+  "timer.blurb": "Samo sati i minute — za pečenje, hlađenje ili odmor.",
+  "timer.hours": "Sati",
+  "timer.minutes": "Minute",
+  "timer.save": "Spremi timer",
+  "timer.start": "Pokreni timer",
+  "timer.pause": "Pauziraj timer",
+  "timer.resume": "Nastavi timer",
+  "timer.done": "Vrijeme je isteklo",
+
   "units.asWritten": "Kao što piše",
   "units.imperial": "Imperijalni",
   "units.hint":
@@ -357,7 +368,12 @@ export const hr: Record<MessageKey, string> = {
   "form.ingredientsHint":
     "Jedan sastojak po retku, s količinom. npr. 200 g brašna. Za dijelove recepta dodaj naslovni redak poput „Za umak:“ prije te grupe.",
   "form.method": "Postupak",
-  "form.methodHint": "Jedan korak po retku.",
+  "form.methodHint":
+    "Svaki korak ima svoju karticu. Izbornikom na koraku dodaj timer za pečenje, hlađenje ili odmor.",
+  "form.stepPlaceholder": "npr. Pecite 40 minuta, dok koža ne postane hrskava.",
+  "form.stepMenu": "Radnje koraka",
+  "form.addStep": "Dodaj korak",
+  "form.removeStep": "Ukloni korak",
   "form.notes": "Što sam promijenio/la",
   "form.notesHint":
     "Prilagodbe dok si kuhao/la — zamjene, više limuna, manje soli.",

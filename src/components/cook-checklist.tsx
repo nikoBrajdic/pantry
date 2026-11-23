@@ -8,6 +8,8 @@ import type { UnitSystem } from "@/lib/units";
 import type { Recipe } from "@/lib/types";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
+import { StepTimerControl } from "@/components/step-timer-control";
+import { resolvedTimerMinutes } from "@/lib/step-timer";
 import { cn } from "@/lib/utils";
 
 export function useCookChecklist(recipe: Recipe, onCooked: () => number) {
@@ -160,39 +162,50 @@ export function MethodChecklist({
   const { t } = useLocale();
 
   return (
-    <section className="rounded-3xl border border-border bg-card p-5 sm:p-6">
+    <section>
       <h2 className="font-heading text-2xl">{t("cook.method")}</h2>
       {recipe.instructions.length === 0 ? (
         <p className="text-muted-foreground mt-3">{t("cook.noSteps")}</p>
       ) : (
         <ol className="mt-4 space-y-3">
-          {recipe.instructions.map((step, index) => (
-            <li key={index}>
-              <label className="flex cursor-pointer items-start gap-3">
-                <Checkbox
-                  checked={cook.checkedSteps[index] ?? false}
-                  onCheckedChange={(checked) =>
-                    cook.toggleStep(index, Boolean(checked))
-                  }
-                  className="mt-1 rounded-md"
-                />
-                <span className="flex gap-3">
+          {recipe.instructions.map((step, index) => {
+            const timer = resolvedTimerMinutes(step);
+            return (
+              <li
+                key={index}
+                className="rounded-3xl border border-border bg-card p-4 sm:p-5"
+              >
+                <div className="flex items-start gap-3">
+                  <Checkbox
+                    checked={cook.checkedSteps[index] ?? false}
+                    onCheckedChange={(checked) =>
+                      cook.toggleStep(index, Boolean(checked))
+                    }
+                    className="mt-1 rounded-md"
+                  />
                   <span className="bg-secondary text-secondary-foreground grid size-7 shrink-0 place-items-center rounded-full text-sm font-medium">
                     {index + 1}
                   </span>
-                  <span
-                    className={`pt-0.5 text-base leading-relaxed ${
-                      cook.checkedSteps[index]
-                        ? "text-muted-foreground line-through"
-                        : ""
-                    }`}
-                  >
-                    {step}
-                  </span>
-                </span>
-              </label>
-            </li>
-          ))}
+                  <div className="min-w-0 flex-1">
+                    <button
+                      type="button"
+                      className={`w-full pt-0.5 text-left text-base leading-relaxed ${
+                        cook.checkedSteps[index]
+                          ? "text-muted-foreground line-through"
+                          : ""
+                      }`}
+                      onClick={() =>
+                        cook.toggleStep(index, !cook.checkedSteps[index])
+                      }
+                    >
+                      {step.text}
+                    </button>
+                    {timer != null ? <StepTimerControl minutes={timer} /> : null}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       )}
     </section>

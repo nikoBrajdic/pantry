@@ -27,11 +27,17 @@ export const SAMPLE_RECIPES: Recipe[] = [
       "salt and pepper",
     ]),
     instructions: [
-      "Heat the oven to 200°C / 400°F.",
-      "Pat the chicken dry, then salt and pepper it. Cut the peppers, zucchini, and onion into large chunks.",
-      "Pile everything into a roasting pan. Add crushed garlic, oregano, lemon zest and juice, and olive oil.",
-      "Roast 35–40 minutes, until the chicken is browned and the vegetables are soft.",
-      "Rest 5 minutes and serve with bread or rice.",
+      { text: "Heat the oven to 200°C / 400°F." },
+      {
+        text: "Pat the chicken dry, then salt and pepper it. Cut the peppers, zucchini, and onion into large chunks.",
+      },
+      {
+        text: "Pile everything into a roasting pan. Add crushed garlic, oregano, lemon zest and juice, and olive oil.",
+      },
+      {
+        text: "Roast 35–40 minutes, until the chicken is browned and the vegetables are soft.",
+      },
+      { text: "Rest 5 minutes and serve with bread or rice." },
     ],
     tags: ["poultry", "lunch", "dinner", "oven", "one-pot"],
     difficulty: "easy",

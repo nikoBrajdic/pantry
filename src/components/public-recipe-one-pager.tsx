@@ -131,7 +131,7 @@ export function PublicRecipeOnePager({ recipe }: { recipe: Recipe }) {
             ) : (
               <ol className="mt-3 space-y-3">
                 {recipe.instructions.map((step, index) => (
-                  <li key={`${index}-${step.slice(0, 24)}`} className="flex gap-3">
+                  <li key={`${index}-${step.text.slice(0, 24)}`} className="flex gap-3">
                     <span
                       className="grid size-7 shrink-0 place-items-center rounded-full text-sm font-medium"
                       style={{
@@ -142,7 +142,7 @@ export function PublicRecipeOnePager({ recipe }: { recipe: Recipe }) {
                     >
                       {index + 1}
                     </span>
-                    <p className="text-base leading-relaxed">{step}</p>
+                    <p className="text-base leading-relaxed">{step.text}</p>
                   </li>
                 ))}
               </ol>

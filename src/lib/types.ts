@@ -11,6 +11,16 @@ export type Ingredient = {
   section?: string;
 };
 
+export type RecipeStep = {
+  text: string;
+  /**
+   * Duration in whole minutes.
+   * Set when the cook adds or edits a timer; `null` clears an auto-detected one.
+   * Omitted means parse the step text.
+   */
+  timerMinutes?: number | null;
+};
+
 /** Nutrition for the recipe as written (original servings). Scale by servings factor when displaying. */
 export type Nutrition = {
   calories?: number;
@@ -31,7 +41,7 @@ export type Recipe = {
   imagePosition?: string;
   servings: number;
   ingredients: Ingredient[];
-  instructions: string[];
+  instructions: RecipeStep[];
   tags: string[];
   difficulty: Difficulty;
   pace: Pace;

@@ -1,5 +1,6 @@
-import type { Difficulty, Ingredient, Nutrition, Pace, Recipe, RecipeList } from "./types";
+import type { Difficulty, Ingredient, Nutrition, Pace, Recipe, RecipeList, RecipeStep } from "./types";
 import { normalizeRecipe } from "./normalize";
+import { normalizeInstructions } from "./step-timer";
 import { publicSharePath } from "./share-path";
 import { newId } from "./storage";
 
@@ -12,7 +13,7 @@ type CompactShare = [
   string, // title
   number, // servings
   Array<[string, number | null, string | null, string, string?]>, // ingredients (+ optional section)
-  string[], // instructions
+  Array<string | RecipeStep>, // instructions
   string[], // tags
   number, // difficulty idx
   number, // pace idx
@@ -42,7 +43,11 @@ function toCompact(recipe: Recipe): CompactShare {
       item.name,
       item.section ?? "",
     ]),
-    recipe.instructions,
+    recipe.instructions.map((step) =>
+      step.timerMinutes === undefined
+        ? step.text
+        : { text: step.text, timerMinutes: step.timerMinutes },
+    ),
     recipe.tags,
     Math.max(0, DIFFICULTY.indexOf(recipe.difficulty)),
     Math.max(0, PACE.indexOf(recipe.pace)),
@@ -73,7 +78,7 @@ function fromCompact(data: CompactShare): Recipe {
     title: data[0] || "Recipe",
     servings: Number(data[1]) || 2,
     ingredients,
-    instructions: data[3] ?? [],
+    instructions: normalizeInstructions(data[3]),
     tags: data[4] ?? [],
     difficulty: DIFFICULTY[data[5]] ?? "easy",
     pace: PACE[data[6]] ?? "quick",

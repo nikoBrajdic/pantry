@@ -208,7 +208,7 @@ function ImportInner() {
                     <span className="bg-secondary text-secondary-foreground grid size-7 shrink-0 place-items-center rounded-full text-xs font-medium">
                       {index + 1}
                     </span>
-                    <span className="pt-1">{step}</span>
+                    <span className="pt-1">{step.text}</span>
                   </li>
                 ))}
               </ol>

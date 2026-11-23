@@ -1,6 +1,7 @@
 import type { Nutrition, Recipe } from "./types";
 import { formatIngredient, parseIngredient } from "./ingredients";
 import { normalizeImagePosition } from "./image-position";
+import { normalizeInstructions } from "./step-timer";
 import { normalizeTagSlug } from "./tag-normalize";
 
 export function normalizeNutrition(value: unknown): Nutrition | undefined {
@@ -69,7 +70,7 @@ export function normalizeRecipe(recipe: Recipe): Recipe {
         raw: formatIngredient(withSection, 1, "original"),
       };
     }),
-    instructions: recipe.instructions ?? [],
+    instructions: normalizeInstructions(recipe.instructions),
     tags,
     nutrition: normalizeNutrition(recipe.nutrition),
   };

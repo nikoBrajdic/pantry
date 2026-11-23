@@ -161,7 +161,7 @@ function recipeIndexes(recipe: Recipe) {
   const tagParts = recipe.tags.flatMap((tag) => [tag, tag.replace(/-/g, " ")]);
   const bodyParts = [
     ...recipe.ingredients.map((ingredient) => ingredient.raw || ingredient.name),
-    ...recipe.instructions,
+    ...recipe.instructions.map((step) => step.text),
     recipe.notes ?? "",
     recipe.nextDayNote ?? "",
   ];
