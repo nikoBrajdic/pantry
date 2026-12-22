@@ -121,28 +121,6 @@ export function normalizeInstructions(value: unknown): RecipeStep[] {
     .filter((item): item is RecipeStep => item != null);
 }
 
-export function playTimerDoneSound(context: AudioContext) {
-  const now = context.currentTime;
-  const tones = [
-    { start: 0, freq: 880, dur: 0.18 },
-    { start: 0.22, freq: 1174, dur: 0.28 },
-    { start: 0.58, freq: 1318, dur: 0.4 },
-  ];
-  for (const tone of tones) {
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-    oscillator.type = "sine";
-    oscillator.frequency.value = tone.freq;
-    gain.gain.setValueAtTime(0.0001, now + tone.start);
-    gain.gain.exponentialRampToValueAtTime(0.12, now + tone.start + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + tone.start + tone.dur);
-    oscillator.connect(gain);
-    gain.connect(context.destination);
-    oscillator.start(now + tone.start);
-    oscillator.stop(now + tone.start + tone.dur + 0.02);
-  }
-}
-
 export function vibrateTimerDone() {
   if (typeof navigator === "undefined" || typeof navigator.vibrate !== "function") return;
   navigator.vibrate([400, 120, 400, 120, 700]);

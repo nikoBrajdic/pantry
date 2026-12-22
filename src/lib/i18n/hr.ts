@@ -369,11 +369,12 @@ export const hr: Record<MessageKey, string> = {
     "Jedan sastojak po retku, s količinom. npr. 200 g brašna. Za dijelove recepta dodaj naslovni redak poput „Za umak:“ prije te grupe.",
   "form.method": "Postupak",
   "form.methodHint":
-    "Svaki korak ima svoju karticu. Izbornikom na koraku dodaj timer za pečenje, hlađenje ili odmor.",
+    "Svaki korak ima svoju karticu. Izbornikom na koraku dodaj timer za pečenje, hlađenje ili odmor. Na mobitelu dugo pritisni korak da ga premjestiš. Na računalu klikni i drži broj koraka za premještanje.",
   "form.stepPlaceholder": "npr. Pecite 40 minuta, dok koža ne postane hrskava.",
   "form.stepMenu": "Radnje koraka",
   "form.addStep": "Dodaj korak",
   "form.removeStep": "Ukloni korak",
+  "form.reorderStep": "Drži za premještanje koraka {n}",
   "form.notes": "Što sam promijenio/la",
   "form.notesHint":
     "Prilagodbe dok si kuhao/la — zamjene, više limuna, manje soli.",

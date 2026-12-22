@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
           // Allow Screen Wake Lock for “I'm cooking” (some hosts/policies omit it).
           {
             key: "Permissions-Policy",
-            value: "screen-wake-lock=(self)",
+            value: "screen-wake-lock=(self), autoplay=(self), vibrate=(self)",
           },
         ],
       },

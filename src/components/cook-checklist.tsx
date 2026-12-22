@@ -200,7 +200,9 @@ export function MethodChecklist({
                     >
                       {step.text}
                     </button>
-                    {timer != null ? <StepTimerControl minutes={timer} /> : null}
+                    {timer != null ? (
+                      <StepTimerControl key={`${index}-${timer}`} minutes={timer} />
+                    ) : null}
                   </div>
                 </div>
               </li>

@@ -4,25 +4,20 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ClockIcon } from "@phosphor-icons/react";
 import { useLocale } from "@/components/locale-provider";
 import {
+  playTimerAlarm,
+  releaseTimerPlayback,
+  retainTimerPlayback,
+  stopTimerAlarm,
+  unlockTimerPlayback,
+} from "@/lib/timer-audio";
+import {
   formatTimerDuration,
   formatTimerRemaining,
-  playTimerDoneSound,
   vibrateTimerDone,
 } from "@/lib/step-timer";
 import { cn } from "@/lib/utils";
 
 type Status = "idle" | "running" | "paused" | "done";
-
-let sharedAudio: AudioContext | null = null;
-
-function getAudioContext() {
-  const Ctor =
-    window.AudioContext ||
-    (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!Ctor) return null;
-  if (!sharedAudio) sharedAudio = new Ctor();
-  return sharedAudio;
-}
 
 export function StepTimerControl({ minutes }: { minutes: number }) {
   const { t } = useLocale();
@@ -32,13 +27,34 @@ export function StepTimerControl({ minutes }: { minutes: number }) {
   const endsAtRef = useRef(0);
   const remainingRef = useRef(durationMs);
   const doneRef = useRef(false);
+  const holdingPlaybackRef = useRef(false);
+
+  function holdPlayback() {
+    if (holdingPlaybackRef.current) return;
+    holdingPlaybackRef.current = true;
+    retainTimerPlayback();
+  }
+
+  function dropPlayback() {
+    if (!holdingPlaybackRef.current) return;
+    holdingPlaybackRef.current = false;
+    releaseTimerPlayback();
+  }
 
   useEffect(() => {
     remainingRef.current = durationMs;
     doneRef.current = false;
-    setRemainingMs(durationMs);
-    setStatus("idle");
   }, [durationMs]);
+
+  useEffect(() => {
+    return () => {
+      stopTimerAlarm();
+      if (holdingPlaybackRef.current) {
+        holdingPlaybackRef.current = false;
+        releaseTimerPlayback();
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (status !== "running") return;
@@ -49,10 +65,8 @@ export function StepTimerControl({ minutes }: { minutes: number }) {
       if (left <= 0 && !doneRef.current) {
         doneRef.current = true;
         setStatus("done");
-        const audio = getAudioContext();
-        if (audio) {
-          void audio.resume().then(() => playTimerDoneSound(audio));
-        }
+        dropPlayback();
+        playTimerAlarm();
         vibrateTimerDone();
       }
     };
@@ -64,25 +78,28 @@ export function StepTimerControl({ minutes }: { minutes: number }) {
   function onClockClick(event: MouseEvent<HTMLButtonElement>) {
     event.preventDefault();
     event.stopPropagation();
-    const audio = getAudioContext();
-    void audio?.resume();
+    unlockTimerPlayback();
 
     if (status === "running") {
       setStatus("paused");
       remainingRef.current = Math.max(0, endsAtRef.current - Date.now());
       setRemainingMs(remainingRef.current);
+      dropPlayback();
       return;
     }
     if (status === "paused") {
       endsAtRef.current = Date.now() + remainingRef.current;
       setStatus("running");
+      holdPlayback();
       return;
     }
+    stopTimerAlarm();
     remainingRef.current = durationMs;
     doneRef.current = false;
     endsAtRef.current = Date.now() + durationMs;
     setRemainingMs(durationMs);
     setStatus("running");
+    holdPlayback();
   }
 
   const display =
@@ -96,7 +113,6 @@ export function StepTimerControl({ minutes }: { minutes: number }) {
         type="button"
         onClick={onClockClick}
         onPointerDown={(event) => {
-          event.preventDefault();
           event.stopPropagation();
         }}
         className={cn(

@@ -366,11 +366,12 @@ export const en = {
     "One ingredient per line, with the amount. e.g. 200 g flour. For parts of a recipe, add a heading line like “For the sauce:” before that group.",
   "form.method": "Method",
   "form.methodHint":
-    "Each step has its own card. Open the menu on a step to add a cook, chill, or prep timer.",
+    "Each step has its own card. Open the menu on a step to add a cook, chill, or prep timer. On a phone, long-press a step to drag it. On a computer, click and hold the step number to reorder.",
   "form.stepPlaceholder": "e.g. Roast 40 minutes, until the skin is crisp.",
   "form.stepMenu": "Step actions",
   "form.addStep": "Add a step",
   "form.removeStep": "Remove step",
+  "form.reorderStep": "Hold to reorder step {n}",
   "form.notes": "What I changed",
   "form.notesHint":
     "The tweaks you made while cooking — swaps, extra lemon, less salt.",
